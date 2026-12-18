@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keranjang | ZONA AKTIF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ZONA <span>AKTIF.</span></a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="produk.html">Produk</a>
+        <a href="keunggulan.html">Keunggulan</a>
+        <a href="favorit.html"><span class="heart-ico">♥</span> Favorit (<span class="wish-count">0</span>)</a>
+        <a href="keranjang.html" class="active">Keranjang (<span class="cart-count">0</span>)</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-header">
+        <p>YOUR ORDER</p>
+        <h1>CHECKOUT PESANAN</h1>
+        <p>Periksa belanjaan dan lengkapi informasi pemesanan.</p>
+    </section>
+
+    <section class="section checkout-layout">
+        <div class="checkout-box">
+            <h2>Keranjang Belanja</h2>
+            <div id="cartItems"></div>
+        </div>
+
+        <div class="checkout-box">
+            <h2>Data Pemesan</h2>
+            <form id="checkoutForm">
+                <label>Nama Lengkap</label>
+                <input type="text" name="nama" required placeholder="Masukkan nama">
+
+                <label>Nomor WhatsApp</label>
+                <input type="tel" name="telepon" required pattern="[0-9+ -]{8,20}" placeholder="08xxxxxxxxxx">
+
+                <label>Alamat Lengkap</label>
+                <textarea name="alamat" required placeholder="Masukkan alamat lengkap"></textarea>
+
+                <label>Metode Pembayaran</label>
+                <select name="pembayaran" required>
+                    <option value="">Pilih pembayaran</option>
+                    <option>Transfer Bank (Simulasi)</option>
+                    <option>COD (Simulasi)</option>
+                    <option>E-Wallet (Simulasi)</option>
+                </select>
+
+                <label>Catatan</label>
+                <textarea name="catatan" placeholder="Catatan tambahan (opsional)"></textarea>
+
+                <button type="submit" class="btn full-btn">BUAT PESANAN →</button>
+            </form>
+        </div>
+
+        <div class="checkout-box summary-box">
+            <h2>Ringkasan Belanja</h2>
+            <div id="orderSummary"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <h2>ZONA AKTIF.</h2>
+    <p>Sport • Style • Performance</p>
+    <p>© 2026 Zona Aktif. All Rights Reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+<script src="music.js"></script>
+<script>
+function changeQuantity(id,size,amount){
+let cart=getCart();
+const item=cart.find(item=>item.id===id&&item.size===size);
+if(!item)return;
+
+item.qty+=amount;
+cart=cart.filter(item=>item.qty>0);
+saveCart(cart);
+showCheckout();
+}
+
+function removeItem(id,size){
+const cart=getCart().filter(item=>!(item.id===id&&item.size===size));
+saveCart(cart);
+showCheckout();
+}
+
+function showCheckout(){
+const container=document.getElementById("cartItems");
+const summary=document.getElementById("orderSummary");
+const cart=getCart();
+const button=document.querySelector("#checkoutForm button");
+
+if(cart.length===0){
+container.innerHTML=`<div class="empty-state">Keranjang masih kosong.<br><br><a href="produk.html">Belanja Sekarang</a></div>`;
+summary.innerHTML="<p>Belum ada produk.</p>";
+if(button)button.disabled=true;
+return;
+}
+
+if(button)button.disabled=false;
+
+let subtotal=0;
+
+container.innerHTML=cart.map(item=>{
+const product=products.find(p=>p.id===item.id);
+if(!product)return "";
+
+subtotal+=getPrice(product)*item.qty;
+
+return `
+<div class="cart-item">
+<img onerror="imgFallback(this)" src="${product.image}" alt="${product.name}">
+<div class="cart-item-info">
+<h3>${product.name}</h3>
+<p>${priceHTML(product)}</p>
+<small>Ukuran: ${item.size}</small>
+<div class="cart-buttons">
+<button onclick="changeQuantity(${item.id},'${item.size}',-1)">-</button>
+<span>${item.qty}</span>
+<button onclick="changeQuantity(${item.id},'${item.size}',1)">+</button>
+<button onclick="removeItem(${item.id},'${item.size}')">Hapus</button>
+</div>
+</div>
+</div>`;
+}).join("");
+
+const shipping=subtotal>=300000?0:15000;
+const total=subtotal+shipping;
+
+summary.innerHTML=`
+<div class="summary-row"><span>Subtotal</span><b>${rupiah(subtotal)}</b></div>
+<div class="summary-row"><span>Ongkos Kirim</span><b>${shipping===0?"Gratis":rupiah(shipping)}</b></div>
+<div class="summary-row summary-total"><span>Total</span><b>${rupiah(total)}</b></div>`;
+}
+
+function setupCheckout(){
+const form=document.getElementById("checkoutForm");
+
+form.addEventListener("submit",function(event){
+event.preventDefault();
+
+const cart=getCart();
+if(cart.length===0){alert("Keranjang masih kosong!");return;}
+if(!form.reportValidity())return;
+
+const data=new FormData(form);
+
+const subtotal=cart.reduce((sum,item)=>{
+const product=products.find(p=>p.id===item.id);
+return sum+(product?getPrice(product)*item.qty:0);
+},0);
+
+const shipping=subtotal>=300000?0:15000;
+const total=subtotal+shipping;
+const orderNumber="ZA"+Date.now().toString().slice(-7);
+
+const nama=data.get("nama");
+const telepon=data.get("telepon");
+const alamat=data.get("alamat");
+const pembayaran=data.get("pembayaran");
+
+document.getElementById("cartItems").innerHTML=`
+<div class="success-message">
+<h3>Pesanan Berhasil Dibuat!</h3>
+<p>Nomor Pesanan: ${orderNumber}</p>
+<p>Nama: ${nama}</p>
+<p>Nomor HP: ${telepon}</p>
+<p>Alamat: ${alamat}</p>
+<p>Pembayaran: ${pembayaran}</p>
+<h3>Total: ${rupiah(total)}</h3>
+<br>Terima kasih telah berbelanja di Zona Aktif!
+</div>`;
+
+document.getElementById("orderSummary").innerHTML=`
+<h3>Pesanan berhasil!</h3>
+<p>Nomor: ${orderNumber}</p>
+<p>Total: ${rupiah(total)}</p>`;
+
+saveCart([]);
+form.reset();
+form.querySelector("button").disabled=true;
+});
+}
+
+setupCheckout();
+showCheckout();
+</script>
+
+</body>
+</html>

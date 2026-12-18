@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZONA AKTIF | Sport Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ZONA <span>AKTIF.</span></a>
+    <nav>
+        <a href="index.html" class="active">Beranda</a>
+        <a href="produk.html">Produk</a>
+        <a href="keunggulan.html">Keunggulan</a>
+        <a href="favorit.html"><span class="heart-ico">♥</span> Favorit (<span class="wish-count">0</span>)</a>
+        <a href="keranjang.html">Keranjang (<span class="cart-count">0</span>)</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">SPORT • STYLE • PERFORMANCE</p>
+            <h1>TINGKATKAN<br>PERFORMA <span>OLAHRAGAMU!</span></h1>
+            <p>Temukan jersey, sepatu, dan perlengkapan olahraga terbaik hanya di Zona Aktif.</p>
+            <a href="produk.html" class="btn">BELANJA SEKARANG →</a>
+        </div>
+
+        <div class="hero-image">
+            <img onerror="imgFallback(this)" src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1000&q=80" alt="Olahraga">
+        </div>
+    </section>
+
+    <section class="flash-section reveal" id="flashSale">
+        <div class="flash-header">
+            <div>
+                <p class="tagline">⚡ PENAWARAN TERBATAS</p>
+                <h2>FLASH SALE</h2>
+            </div>
+            <div class="flash-timer">
+                <span>BERAKHIR DALAM</span>
+                <div class="countdown" data-countdown></div>
+            </div>
+        </div>
+        <div class="product-grid" id="flashProducts"></div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">
+            <p>KOLEKSI KAMI</p>
+            <h2>Kategori Produk</h2>
+        </div>
+
+        <div class="category-grid">
+            <a href="produk.html?kategori=Jersey" class="category">
+                <img onerror="imgFallback(this)" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="Jersey">
+                <h3>JERSEY</h3>
+            </a>
+            <a href="produk.html?kategori=Sepatu" class="category">
+                <img onerror="imgFallback(this)" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Sepatu">
+                <h3>SEPATU</h3>
+            </a>
+            <a href="produk.html?kategori=Aksesori" class="category">
+                <img onerror="imgFallback(this)" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="Aksesori">
+                <h3>AKSESORI</h3>
+            </a>
+            <a href="produk.html?kategori=Bola" class="category reveal">
+                <img onerror="imgFallback(this)" src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80" alt="Bola">
+                <h3>BOLA</h3>
+            </a>
+            <a href="produk.html?kategori=Fitness" class="category reveal">
+                <img onerror="imgFallback(this)" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80" alt="Fitness">
+                <h3>FITNESS</h3>
+            </a>
+            <a href="produk.html?kategori=Pakaian" class="category reveal">
+                <img onerror="imgFallback(this)" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" alt="Pakaian">
+                <h3>PAKAIAN</h3>
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">
+            <p>REKOMENDASI</p>
+            <h2>Produk Unggulan</h2>
+        </div>
+        <div class="product-grid" id="featuredProducts"></div>
+    </section>
+
+    <section class="banner">
+        <h2>READY TO MOVE?</h2>
+        <p>Mulai langkah aktifmu bersama Zona Aktif.</p>
+        <a href="produk.html" class="btn">JELAJAHI PRODUK</a>
+    </section>
+
+</main>
+
+<footer>
+    <h2>ZONA AKTIF.</h2>
+    <p>Sport • Style • Performance</p>
+    <p>© 2026 Zona Aktif. All Rights Reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+<script src="music.js"></script>
+<script>
+renderProducts(document.getElementById("flashProducts"),
+    products.filter(isOnSale).slice(0,4),{delay:700});
+renderProducts(document.getElementById("featuredProducts"),
+    [1,3,10,13].map(id=>products.find(p=>p.id===id)),{delay:900});
+</script>
+
+</body>
+</html>

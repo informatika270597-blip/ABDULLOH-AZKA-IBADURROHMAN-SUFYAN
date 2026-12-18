@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favorit | ZONA AKTIF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ZONA <span>AKTIF.</span></a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="produk.html">Produk</a>
+        <a href="keunggulan.html">Keunggulan</a>
+        <a href="favorit.html" class="active"><span class="heart-ico">♥</span> Favorit (<span class="wish-count">0</span>)</a>
+        <a href="keranjang.html">Keranjang (<span class="cart-count">0</span>)</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-header">
+        <p>WISHLIST</p>
+        <h1>PRODUK FAVORIT</h1>
+        <p>Produk yang kamu simpan dengan tombol ♥ muncul di sini.</p>
+    </section>
+
+    <section class="section">
+        <div class="wish-toolbar">
+            <p id="wishInfo"></p>
+            <button type="button" class="wish-clear" id="clearWish" hidden>Kosongkan favorit</button>
+        </div>
+        <div class="product-grid" id="wishProducts"></div>
+    </section>
+</main>
+
+<footer>
+    <h2>ZONA AKTIF.</h2>
+    <p>Sport • Style • Performance</p>
+    <p>© 2026 Zona Aktif. All Rights Reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+<script src="music.js"></script>
+<script>
+function showWishlist(delay){
+const list=products.filter(p=>isWished(p.id));
+const info=document.getElementById("wishInfo");
+const clear=document.getElementById("clearWish");
+
+info.textContent=list.length?`${list.length} produk favorit`:"";
+clear.hidden=list.length===0;
+
+renderProducts(document.getElementById("wishProducts"),list,{
+delay,
+emptyHTML:`<div class="empty-state">Belum ada produk favorit.<br>Tekan ikon ♥ pada produk untuk menyimpannya.<br><br><a href="produk.html">Lihat Produk</a></div>`
+});
+}
+
+document.getElementById("clearWish").addEventListener("click",()=>{
+if(confirm("Hapus semua produk dari favorit?"))clearWishlist();
+});
+
+// kartu hilang langsung saat ♥ dilepas
+window.addEventListener("wishlistchange",()=>showWishlist(0));
+
+showWishlist(600);
+</script>
+
+</body>
+</html>

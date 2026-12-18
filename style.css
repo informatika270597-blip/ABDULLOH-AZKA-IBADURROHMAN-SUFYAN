@@ -1,0 +1,863 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Poppins,sans-serif;
+    background:#f5f5f8;
+    color:#191923;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font-family:inherit}
+
+.navbar{
+    background:#171721;
+    color:white;
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo{font-size:24px;font-weight:800;color:white}
+.logo span{color:#d7f36b}
+
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:13px;color:#ddd}
+nav a:hover,nav a.active{color:#d7f36b}
+
+.cart-count{
+    background:#d7f36b;
+    color:#171721;
+    padding:2px 7px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.hero{
+    min-height:470px;
+    background:#191923;
+    color:white;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    padding:55px 8%;
+    gap:30px;
+}
+
+.tagline{
+    color:#d7f36b;
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-size:clamp(32px,4vw,50px);
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.hero h1 span{color:#d7f36b}
+
+.hero-content>p:not(.tagline){
+    color:#ccc;
+    font-size:14px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.hero-image img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:18px;
+}
+
+.btn{
+    display:inline-block;
+    background:#d7f36b;
+    color:#171721;
+    border:0;
+    padding:13px 22px;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn:hover{background:#c1df50;transform:translateY(-2px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.full-btn{width:100%;margin-top:20px}
+
+.section{padding:60px 8%}
+.section-title{margin-bottom:30px}
+
+.section-title p,.page-header>p:first-child{
+    color:#702bd5;
+    font-size:11px;
+    letter-spacing:3px;
+    font-weight:bold;
+}
+
+.section-title h2{font-size:29px;margin-top:5px}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.category{
+    height:230px;
+    position:relative;
+    border-radius:13px;
+    overflow:hidden;
+    background:#171721;
+}
+
+.category img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.3s;
+}
+
+.category:hover img{transform:scale(1.06)}
+
+.category h3{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    color:white;
+    text-shadow:0 2px 8px #000;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.product-card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 3px 15px #0000000b;
+}
+
+.product-card img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+}
+
+.product-info{padding:15px}
+.product-info h3{font-size:14px;margin-bottom:8px}
+.product-info p{font-size:12px;color:#702bd5;font-weight:bold;margin-bottom:12px}
+
+.product-actions{display:flex;gap:7px}
+
+.small-btn{
+    border:1px solid #702bd5;
+    padding:8px;
+    font-size:10px;
+    border-radius:5px;
+    cursor:pointer;
+    background:white;
+    flex:1;
+    text-align:center;
+}
+
+.small-btn.primary{background:#702bd5;color:white}
+
+.banner{
+    background:#702bd5;
+    color:white;
+    padding:55px 8%;
+    text-align:center;
+    margin:20px 8% 60px;
+    border-radius:15px;
+}
+
+.banner h2{font-size:32px;margin-bottom:10px}
+.banner p{margin-bottom:22px}
+
+.page-header{
+    background:#191923;
+    color:white;
+    padding:55px 8%;
+}
+
+.page-header h1{font-size:35px;margin:10px 0}
+.page-header>p:last-child{color:#ccc;font-size:13px}
+
+.shop-controls{
+    display:flex;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.shop-controls input,.shop-controls select,
+form input,form textarea,form select{
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    width:100%;
+    background:white;
+    font-size:12px;
+}
+
+.shop-controls input{max-width:350px}
+.shop-controls select{max-width:200px}
+
+#resultCount{font-size:12px;color:#777;margin-bottom:15px}
+
+.detail-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+}
+
+.zoom-box img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.detail-container h1{font-size:30px;margin:15px 0}
+.detail-container .tagline{color:#702bd5;margin-bottom:0}
+.detail-price{color:#702bd5;font-size:22px;font-weight:bold;margin:15px 0}
+.detail-description{color:#777;line-height:1.8;font-size:13px}
+
+.detail-container label{
+    display:block;
+    margin:20px 0 8px;
+    font-weight:bold;
+}
+
+.detail-container select,.detail-container input{
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:5px;
+}
+
+.back-link{
+    display:inline-block;
+    margin-bottom:18px;
+    font-size:13px;
+    color:#702bd5;
+    font-weight:bold;
+}
+
+.checkout-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.checkout-box{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+.checkout-box h2{font-size:20px;margin-bottom:20px}
+
+form label{
+    display:block;
+    font-size:12px;
+    font-weight:bold;
+    margin:13px 0 7px;
+}
+
+form textarea{min-height:75px;resize:vertical}
+.summary-box{grid-column:1/-1}
+
+.cart-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    border-bottom:1px solid #eee;
+    padding:12px 0;
+}
+
+.cart-item img{
+    width:75px;
+    height:75px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.cart-item-info{flex:1}
+.cart-item-info h3{font-size:13px}
+.cart-item-info p{font-size:12px;color:#702bd5}
+
+.cart-buttons{
+    display:flex;
+    gap:7px;
+    align-items:center;
+    margin-top:7px;
+    flex-wrap:wrap;
+}
+
+.cart-buttons button{
+    padding:4px 10px;
+    border:1px solid #ddd;
+    background:white;
+    cursor:pointer;
+    border-radius:4px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    font-size:13px;
+}
+
+.summary-total{
+    border-top:1px solid #ddd;
+    font-weight:bold;
+    font-size:17px;
+    padding-top:18px;
+}
+
+.empty-state{
+    grid-column:1/-1;
+    padding:40px;
+    text-align:center;
+    background:white;
+    border-radius:10px;
+}
+
+.success-message{
+    padding:20px;
+    background:#e5f8e9;
+    color:#206c38;
+    border-radius:8px;
+    line-height:1.8;
+    font-size:13px;
+}
+
+/* HALAMAN KEUNGGULAN */
+
+.advantage-hero{
+    background:linear-gradient(135deg,#191923,#702bd5);
+    color:white;
+    text-align:center;
+    padding:70px 8%;
+}
+
+.advantage-hero h1{
+    font-size:38px;
+    margin:15px 0;
+}
+
+.advantage-hero h1 span{color:#d7f36b}
+
+.advantage-hero p{
+    color:#ddd;
+    font-size:14px;
+    line-height:1.8;
+    max-width:650px;
+    margin:auto;
+}
+
+.advantage-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.advantage-card{
+    background:white;
+    padding:30px 22px;
+    border-radius:14px;
+    text-align:center;
+    box-shadow:0 5px 20px #0000000c;
+    transition:.3s;
+}
+
+.advantage-card:hover{transform:translateY(-7px)}
+
+.advantage-icon{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.advantage-card h3{
+    font-size:17px;
+    margin-bottom:12px;
+    color:#702bd5;
+}
+
+.advantage-card p{
+    font-size:12px;
+    color:#777;
+    line-height:1.8;
+}
+
+.advantage-cta{
+    background:#191923;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+    border-radius:15px;
+    margin-top:40px;
+}
+
+.advantage-cta h2{font-size:27px;margin-bottom:12px}
+.advantage-cta p{color:#ccc;margin-bottom:20px}
+
+footer{
+    background:#171721;
+    color:white;
+    text-align:center;
+    padding:35px 15px;
+}
+
+footer h2{color:#d7f36b}
+footer p{font-size:11px;color:#ccc;margin-top:10px}
+
+@media(max-width:850px){
+    .hero{grid-template-columns:1fr}
+    .product-grid{grid-template-columns:repeat(2,1fr)}
+    .detail-container,.checkout-layout{grid-template-columns:1fr}
+    .summary-box{grid-column:auto}
+    .advantage-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:550px){
+    .navbar{padding:18px 5%}
+    nav{gap:12px}
+    nav a{font-size:11px}
+    .hero{padding:40px 6%}
+    .hero-image img{height:230px}
+    .section{padding:40px 5%}
+    .category-grid{grid-template-columns:1fr}
+    .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .product-card img{height:140px}
+    .product-info{padding:10px}
+    .product-actions{flex-direction:column}
+    .page-header{padding:40px 5%}
+    .page-header h1{font-size:27px}
+    .shop-controls{flex-direction:column}
+    .shop-controls input,.shop-controls select{max-width:none}
+    .detail-container{padding:15px}
+    .zoom-box img{height:260px}
+    .checkout-box{padding:17px}
+    .advantage-grid{grid-template-columns:1fr}
+    .advantage-hero h1{font-size:29px}
+}
+
+/* =====================================================
+   FITUR BARU: FLASH SALE, RATING, GALERI, ANIMASI
+   ===================================================== */
+
+/* ---------- HARGA & LABEL DISKON ---------- */
+.product-info .price-line{margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.price-now{font-size:13px;font-weight:700;color:#702bd5}
+.price-now.sale{color:#e0245e}
+.price-old{font-size:11px;color:#999;text-decoration:line-through;font-weight:500}
+
+.card-img{display:block;position:relative;overflow:hidden}
+.card-img img{transition:transform .5s ease}
+.sale-badge{
+    position:absolute;top:10px;left:10px;z-index:2;
+    background:#e0245e;color:white;
+    font-size:11px;font-weight:800;
+    padding:4px 9px;border-radius:20px;
+}
+
+/* ---------- FLASH SALE ---------- */
+.flash-section{
+    background:linear-gradient(135deg,#e0245e,#702bd5);
+    color:white;
+    margin:0 8%;
+    margin-top:50px;
+    padding:35px;
+    border-radius:18px;
+}
+.flash-header{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:18px;margin-bottom:25px;
+}
+.flash-header .tagline{color:#d7f36b;margin-bottom:6px}
+.flash-header h2{font-size:28px}
+.flash-timer{display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px}
+.flash-timer>span:first-child{letter-spacing:1px}
+.countdown{display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px}
+.time-box{
+    background:#171721;color:#d7f36b;
+    min-width:54px;padding:8px 6px;border-radius:8px;
+    text-align:center;line-height:1.1;
+    font-variant-numeric:tabular-nums;
+}
+.time-box small{display:block;font-size:8px;letter-spacing:1px;color:#ccc;margin-top:3px;font-weight:600}
+.flash-section .product-card{box-shadow:0 6px 24px #0003}
+
+.detail-flash{
+    background:#fff0f4;border:1px dashed #e0245e;
+    border-radius:10px;padding:12px 15px;margin:15px 0;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:12px;font-weight:700;color:#e0245e;
+}
+.detail-flash .countdown{font-size:15px}
+.detail-flash .time-box{min-width:42px;padding:5px 4px}
+.detail-price .price-old{font-size:15px;margin-left:8px}
+.detail-price .price-now{font-size:24px}
+.detail-price .sale-badge{position:static;display:inline-block;margin-left:8px;vertical-align:middle}
+
+/* ---------- BINTANG & RATING ---------- */
+.stars{display:inline-flex;letter-spacing:1px}
+.star{color:#ddd;font-size:14px;line-height:1}
+.star.on{color:#f5a623}
+.card-rating{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.card-rating small{font-size:10px;color:#888}
+.detail-rating{display:flex;align-items:center;gap:8px;font-size:12px;color:#777}
+.detail-rating .star{font-size:18px}
+.detail-rating a{color:#702bd5;font-weight:600}
+
+/* ---------- ULASAN ---------- */
+.reviews{
+    background:white;border-radius:12px;
+    padding:25px;margin-top:25px;
+    display:grid;grid-template-columns:260px 1fr;gap:35px;
+}
+.reviews h2{font-size:20px;margin-bottom:18px}
+.review-summary{text-align:center;padding:10px 0}
+.review-score{font-size:52px;font-weight:800;color:#702bd5;line-height:1}
+.review-summary .stars .star{font-size:22px}
+.review-summary p{font-size:12px;color:#777;margin-top:6px}
+.review-bars{margin-top:16px;text-align:left}
+.review-bar{display:flex;align-items:center;gap:8px;font-size:11px;color:#777;margin:5px 0}
+.review-bar .bar{flex:1;height:7px;background:#eee;border-radius:10px;overflow:hidden}
+.review-bar .bar i{display:block;height:100%;background:#f5a623;border-radius:10px}
+
+.review-item{border-bottom:1px solid #eee;padding:14px 0}
+.review-item:last-child{border-bottom:0}
+.review-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.review-avatar{
+    width:34px;height:34px;border-radius:50%;
+    background:#702bd5;color:white;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:700;
+}
+.review-top b{font-size:13px}
+.review-top small{color:#999;font-size:11px;margin-left:auto}
+.review-item p{font-size:12px;color:#555;line-height:1.7}
+
+.review-form{
+    background:#f5f5f8;border-radius:10px;
+    padding:18px;margin-bottom:20px;
+}
+.review-form h3{font-size:15px;margin-bottom:5px}
+.star-input{display:flex;gap:4px;margin:6px 0 4px}
+.star-input button{
+    background:none;border:0;cursor:pointer;
+    font-size:28px;line-height:1;color:#ccc;
+    transition:transform .15s,color .15s;
+}
+.star-input button:hover{transform:scale(1.25)}
+.star-input button.on{color:#f5a623}
+.review-form .btn{margin-top:14px}
+.review-note{font-size:11px;color:#206c38;margin-top:8px}
+
+/* ---------- GALERI FOTO + ZOOM ---------- */
+.gallery{min-width:0}
+.zoom-box{
+    position:relative;overflow:hidden;
+    border-radius:10px;cursor:zoom-in;
+    background:#eee;
+}
+.zoom-box img{transition:transform .25s ease;transform-origin:center}
+.zoom-box.zooming img{transform:scale(2.2);transition:transform .1s ease-out}
+.zoom-hint{font-size:11px;color:#999;margin-top:8px;text-align:center}
+.thumbs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.thumbs button{
+    border:2px solid transparent;border-radius:8px;
+    padding:0;cursor:pointer;background:none;overflow:hidden;
+    width:72px;height:72px;opacity:.65;
+    transition:opacity .2s,border-color .2s,transform .2s;
+}
+.thumbs button:hover{opacity:1;transform:translateY(-2px)}
+.thumbs button.active{border-color:#702bd5;opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+
+.lightbox{
+    position:fixed;inset:0;z-index:999;
+    background:#000d;
+    display:none;align-items:center;justify-content:center;
+    padding:30px;
+}
+.lightbox.open{display:flex;animation:fadeIn .25s ease}
+.lightbox img{max-width:min(92vw,1000px);max-height:86vh;border-radius:10px;object-fit:contain}
+.lightbox button{
+    position:absolute;background:#ffffff22;color:white;border:0;
+    width:44px;height:44px;border-radius:50%;
+    font-size:22px;cursor:pointer;transition:background .2s;
+}
+.lightbox button:hover{background:#ffffff55}
+.lb-close{top:20px;right:20px}
+.lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+.lb-next{right:20px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;bottom:20px;color:#ddd;font-size:12px}
+
+/* ---------- ANIMASI & EFEK INTERAKTIF ---------- */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d7f36b66}50%{box-shadow:0 0 0 10px #d7f36b00}}
+
+/* transisi halaman */
+body.page-in main{animation:pageIn .5s ease both}
+body{transition:opacity .25s ease}
+body.page-out{opacity:0}
+
+/* muncul saat scroll */
+.reveal{
+    opacity:0;transform:translateY(28px);
+    transition:opacity .6s ease,transform .6s ease;
+}
+.reveal.visible{opacity:1;transform:none}
+
+/* hover produk */
+.advantage-card.reveal.visible:hover{transform:translateY(-7px)}
+.product-card{transition:opacity .6s ease,transform .3s ease,box-shadow .3s ease}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 14px 30px #00000020}
+.product-card:hover .card-img img{transform:scale(1.08)}
+.small-btn{transition:background .2s,color .2s,transform .2s}
+.small-btn:hover{background:#702bd5;color:white;transform:translateY(-2px)}
+.small-btn.primary:hover{background:#5a1fb0}
+.small-btn:active,.btn:active{transform:scale(.96)}
+
+.category{transition:opacity .6s ease,transform .3s,box-shadow .3s}
+.category:hover{transform:translateY(-5px);box-shadow:0 12px 25px #0003}
+
+/* elemen hero & tombol */
+.hero-content{animation:pageIn .8s ease .1s both}
+.hero-image img{animation:pageIn .9s ease .25s both;transition:transform .5s}
+.hero-image img:hover{transform:scale(1.03) rotate(-.5deg)}
+.btn{position:relative}
+.hero .btn{animation:pulse 2.2s infinite}
+nav a{position:relative;transition:color .2s}
+nav a::after{
+    content:"";position:absolute;left:0;bottom:-5px;
+    width:0;height:2px;background:#d7f36b;transition:width .25s;
+}
+nav a:hover::after,nav a.active::after{width:100%}
+
+/* hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+}
+
+/* ---------- RESPONSIF FITUR BARU ---------- */
+@media(max-width:850px){
+    .reviews{grid-template-columns:1fr}
+    .flash-section{margin:40px 5% 0;padding:25px 18px}
+}
+@media(max-width:550px){
+    .flash-header h2{font-size:22px}
+    .countdown{font-size:16px}
+    .time-box{min-width:44px}
+    .thumbs button{width:58px;height:58px}
+    .lb-prev{left:8px}.lb-next{right:8px}
+}
+[hidden]{display:none!important}
+
+/* =====================================================
+   TAHAP 2: WISHLIST, QUICK VIEW, SKELETON, TOAST, MUSIK
+   ===================================================== */
+
+/* ---------- NAV ---------- */
+.heart-ico{color:#e0245e}
+.wish-count{
+    background:#e0245e;color:white;
+    padding:2px 7px;border-radius:20px;font-weight:bold;
+}
+
+/* ---------- TOMBOL WISHLIST ---------- */
+.product-card{position:relative}
+.wish-btn{
+    position:absolute;top:10px;right:10px;z-index:3;
+    width:36px;height:36px;border-radius:50%;border:0;
+    background:#ffffffee;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px #0003;
+    transition:transform .2s,background .2s;
+}
+.wish-btn svg{
+    width:18px;height:18px;
+    fill:none;stroke:#e0245e;stroke-width:2;
+    transition:fill .2s;
+}
+.wish-btn:hover{transform:scale(1.14)}
+.wish-btn.active svg{fill:#e0245e}
+.wish-btn.active{animation:heartPop .4s ease}
+.wish-btn.inline{
+    position:static;flex-shrink:0;
+    box-shadow:none;border:1px solid #eee;background:white;
+}
+@keyframes heartPop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+.detail-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+.wish-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.wish-toolbar p{font-size:12px;color:#777}
+.wish-clear{
+    background:white;border:1px solid #e0245e;color:#e0245e;
+    padding:8px 14px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;
+    transition:background .2s,color .2s;
+}
+.wish-clear:hover{background:#e0245e;color:white}
+
+/* ---------- LIHAT CEPAT (hover pada foto) ---------- */
+.card-img::after{
+    content:"👁 Lihat Cepat";
+    position:absolute;left:0;right:0;bottom:0;
+    background:#171721e6;color:#d7f36b;
+    font-size:11px;font-weight:700;text-align:center;
+    padding:9px 0;
+    transform:translateY(100%);
+    transition:transform .3s ease;
+}
+.card-img:hover::after{transform:none}
+.product-info h3 a{transition:color .2s}
+.product-info h3 a:hover{color:#702bd5}
+
+/* ---------- QUICK VIEW ---------- */
+body.no-scroll{overflow:hidden}
+.qv{
+    position:fixed;inset:0;z-index:1000;
+    background:#000a;
+    display:none;align-items:center;justify-content:center;
+    padding:20px;overflow-y:auto;
+}
+.qv.open{display:flex;animation:fadeIn .2s ease}
+.qv-box{
+    position:relative;background:white;border-radius:16px;
+    max-width:860px;width:100%;max-height:92vh;overflow-y:auto;
+    animation:popIn .3s ease;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+.qv-body{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:25px}
+.qv-close{
+    position:absolute;top:12px;right:12px;z-index:5;
+    width:34px;height:34px;border-radius:50%;border:0;
+    background:#f0f0f4;cursor:pointer;font-size:14px;
+    transition:background .2s,transform .2s;
+}
+.qv-close:hover{background:#e0e0ea;transform:rotate(90deg)}
+.qv-gallery{min-width:0}
+.qv-main{position:relative;border-radius:10px;overflow:hidden;background:#eee}
+.qv-main img{width:100%;height:340px;object-fit:cover;display:block}
+.qv-main .sale-badge{position:absolute}
+.qv-thumbs{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.qv-thumbs button{
+    width:56px;height:56px;padding:0;overflow:hidden;
+    border:2px solid transparent;border-radius:7px;
+    background:none;cursor:pointer;opacity:.65;
+    transition:opacity .2s,border-color .2s;
+}
+.qv-thumbs button:hover{opacity:1}
+.qv-thumbs button.active{border-color:#702bd5;opacity:1}
+.qv-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.qv-info{min-width:0;padding-right:30px}
+.qv-info .tagline{color:#702bd5;margin-bottom:6px}
+.qv-info h2{font-size:22px}
+.qv-info .detail-price{margin:12px 0}
+.qv-info label{display:block;font-size:12px;font-weight:700;margin:14px 0 6px}
+.qv-info select,.qv-info input{
+    padding:10px;border:1px solid #ddd;border-radius:6px;
+    width:100%;font-size:12px;background:white;
+}
+.qv-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qv-detail{display:block;text-align:center;margin-top:14px;font-size:12px;font-weight:700;color:#702bd5}
+.qv-detail:hover{text-decoration:underline}
+
+/* ---------- SKELETON LOADING ---------- */
+.skeleton-card{
+    background:white;border-radius:12px;overflow:hidden;
+    box-shadow:0 3px 15px #0000000b;padding-bottom:16px;
+}
+.sk-img{height:190px}
+.sk-line{height:12px;border-radius:6px;margin:14px 15px 0}
+.sk-btn{height:30px;margin-top:18px}
+.sk-img,.sk-line{
+    background:linear-gradient(90deg,#eceaf3 25%,#f8f7fc 37%,#eceaf3 63%);
+    background-size:400% 100%;
+    animation:shimmer 1.3s ease infinite;
+}
+@keyframes shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+
+/* ---------- TOAST ---------- */
+.toast-box{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    z-index:1100;display:flex;flex-direction:column;gap:8px;align-items:center;
+    pointer-events:none;
+}
+.toast{
+    background:#171721;color:white;
+    padding:11px 18px;border-radius:30px;
+    font-size:12px;font-weight:600;
+    border:1px solid #d7f36b;
+    box-shadow:0 8px 24px #0004;
+    animation:pageIn .3s ease;
+    transition:opacity .35s;
+}
+.toast.hide{opacity:0}
+
+/* ---------- PEMUTAR MUSIK ---------- */
+.music-player{
+    position:fixed;left:18px;bottom:18px;z-index:900;
+    display:flex;align-items:center;gap:6px;
+    background:#171721;border:1px solid #d7f36b55;
+    border-radius:40px;padding:5px;
+    box-shadow:0 6px 20px #0005;
+}
+.music-btn{
+    width:42px;height:42px;border-radius:50%;border:0;
+    background:#d7f36b;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+}
+.eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+.eq i{display:block;width:3px;height:6px;background:#171721;border-radius:2px}
+.music-player.playing .eq i{animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}
+.eq i:nth-child(3){animation-delay:.3s}
+.eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:5px}50%{height:18px}}
+.music-player:not(.playing) .music-btn{animation:pulse 2.2s infinite}
+.music-vol{
+    width:0;opacity:0;margin:0;cursor:pointer;
+    accent-color:#d7f36b;
+    transition:width .25s,opacity .25s,margin .25s;
+}
+.music-player:hover .music-vol,.music-player:focus-within .music-vol{
+    width:90px;opacity:1;margin:0 10px 0 4px;
+}
+
+/* ---------- RESPONSIF TAHAP 2 ---------- */
+@media(max-width:850px){
+    .qv-body{grid-template-columns:1fr}
+    .qv-info{padding-right:0}
+    .qv-main img{height:280px}
+}
+@media(max-width:550px){
+    .sk-img{height:140px}
+    .qv{padding:10px}
+    .qv-body{padding:16px}
+    .toast-box{bottom:80px}
+}

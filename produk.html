@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produk | ZONA AKTIF</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ZONA <span>AKTIF.</span></a>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="produk.html" class="active">Produk</a>
+        <a href="keunggulan.html">Keunggulan</a>
+        <a href="favorit.html"><span class="heart-ico">♥</span> Favorit (<span class="wish-count">0</span>)</a>
+        <a href="keranjang.html">Keranjang (<span class="cart-count">0</span>)</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- DAFTAR PRODUK -->
+    <div id="listView">
+        <section class="page-header">
+            <p>OUR COLLECTION</p>
+            <h1>PRODUK ZONA AKTIF</h1>
+            <p>Perlengkapan terbaik untuk aktivitas olahraga kamu.</p>
+        </section>
+
+        <section class="section">
+            <div class="shop-controls">
+                <input type="search" id="searchInput" placeholder="Cari nama produk...">
+                <select id="categoryFilter">
+                    <option value="Semua">Semua Kategori</option>
+                    <option value="Jersey">Jersey</option>
+                    <option value="Sepatu">Sepatu</option>
+                    <option value="Aksesori">Aksesori</option>
+                    <option value="Bola">Bola</option>
+                    <option value="Fitness">Fitness</option>
+                    <option value="Pakaian">Pakaian</option>
+                </select>
+            </div>
+            <p id="resultCount"></p>
+            <div class="product-grid" id="allProducts"></div>
+        </section>
+    </div>
+
+    <!-- DETAIL PRODUK (muncul jika ada ?id=...) -->
+    <div id="detailView" hidden>
+        <section class="section">
+            <a href="produk.html" class="back-link">← Kembali ke produk</a>
+            <div id="productDetail" class="detail-container"></div>
+            <div id="reviewSection" class="reviews reveal"></div>
+        </section>
+    </div>
+
+</main>
+
+<footer>
+    <h2>ZONA AKTIF.</h2>
+    <p>Sport • Style • Performance</p>
+    <p>© 2026 Zona Aktif. All Rights Reserved.</p>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" onclick="closeLightbox()" aria-label="Tutup">✕</button>
+    <button class="lb-prev" onclick="stepLightbox(-1)" aria-label="Sebelumnya">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-next" onclick="stepLightbox(1)" aria-label="Berikutnya">›</button>
+    <span class="lb-count" id="lbCount"></span>
+</div>
+
+<script src="app.js"></script>
+<script src="music.js"></script>
+<script>
+const params=new URLSearchParams(location.search);
+
+// ---------- DETAIL ----------
+let galleryImages=[];
+let galleryIndex=0;
+let currentProduct=null;
+let chosenRating=0;
+
+function showDetail(id){
+document.getElementById("listView").hidden=true;
+document.getElementById("detailView").hidden=false;
+
+const container=document.getElementById("productDetail");
+const product=products.find(p=>p.id===id);
+
+if(!product){
+container.innerHTML=`<div class="empty-state">Produk tidak ditemukan.<br><br><a href="produk.html">Kembali ke produk</a></div>`;
+document.getElementById("reviewSection").hidden=true;
+return;
+}
+
+currentProduct=product;
+galleryImages=product.images&&product.images.length?product.images:[product.image];
+galleryIndex=0;
+document.title=product.name+" | ZONA AKTIF";
+
+const {avg,count}=ratingSummary(product.id);
+const sale=isOnSale(product);
+
+container.innerHTML=`
+<div class="gallery">
+<div class="zoom-box" id="zoomBox">
+<img id="mainImg" onerror="imgFallback(this)" src="${galleryImages[0]}" alt="${product.name}">
+</div>
+<p class="zoom-hint">Arahkan kursor untuk zoom • klik untuk memperbesar</p>
+<div class="thumbs" id="thumbs">
+${galleryImages.map((src,i)=>`<button type="button" class="${i===0?"active":""}" data-i="${i}" aria-label="Foto ${i+1}"><img onerror="imgFallback(this)" src="${src}" alt="Foto ${i+1} ${product.name}"></button>`).join("")}
+</div>
+</div>
+<div>
+<p class="tagline">${product.category}</p>
+<div class="detail-title-row"><h1>${product.name}</h1>${wishBtn(product.id,"inline")}</div>
+<div class="detail-rating">
+${starsHTML(avg)}
+<span>${count?avg.toFixed(1)+" / 5 • "+count+" ulasan":"Belum ada ulasan"}</span>
+<a href="#reviewSection">Lihat ulasan</a>
+</div>
+<p class="detail-price">
+${priceHTML(product)}
+${sale?`<span class="sale-badge">-${discountPercent(product)}%</span>`:""}
+</p>
+${sale?`<div class="detail-flash"><span>⚡ FLASH SALE berakhir dalam</span><div class="countdown" data-countdown></div></div>`:""}
+<p class="detail-description">${product.description}</p>
+
+<label for="size">Pilih Ukuran</label>
+<select id="size">${sizesFor(product).map(sz=>`<option value="${sz}" ${sz===defaultSize(product)?"selected":""}>${sz}</option>`).join("")}</select>
+
+<label for="quantity">Jumlah</label>
+<input type="number" id="quantity" value="1" min="1" max="20">
+
+<br><br>
+<button class="btn" onclick="buyDetail(${product.id})">TAMBAH KE KERANJANG →</button>
+<p id="detailMessage"></p>
+</div>`;
+
+setupGallery();
+renderReviews();
+}
+
+// ---------- GALERI + ZOOM ----------
+function setGalleryImage(i){
+galleryIndex=(i+galleryImages.length)%galleryImages.length;
+document.getElementById("mainImg").src=galleryImages[galleryIndex];
+document.querySelectorAll("#thumbs button").forEach((b,idx)=>
+b.classList.toggle("active",idx===galleryIndex));
+}
+
+function setupGallery(){
+const box=document.getElementById("zoomBox");
+const img=document.getElementById("mainImg");
+
+document.getElementById("thumbs").addEventListener("click",e=>{
+const btn=e.target.closest("button[data-i]");
+if(btn)setGalleryImage(Number(btn.dataset.i));
+});
+
+// zoom mengikuti kursor (desktop)
+box.addEventListener("mouseenter",()=>{
+if(window.matchMedia("(hover:hover)").matches)box.classList.add("zooming");
+});
+box.addEventListener("mousemove",e=>{
+const r=box.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width*100;
+const y=(e.clientY-r.top)/r.height*100;
+img.style.transformOrigin=x+"% "+y+"%";
+});
+box.addEventListener("mouseleave",()=>{
+box.classList.remove("zooming");
+img.style.transformOrigin="center";
+});
+
+// klik = lightbox layar penuh (juga untuk HP)
+box.addEventListener("click",openLightbox);
+}
+
+function openLightbox(){
+const lb=document.getElementById("lightbox");
+lb.classList.add("open");
+lb.setAttribute("aria-hidden","false");
+updateLightbox();
+}
+
+function closeLightbox(){
+const lb=document.getElementById("lightbox");
+lb.classList.remove("open");
+lb.setAttribute("aria-hidden","true");
+}
+
+function stepLightbox(dir){
+setGalleryImage(galleryIndex+dir);
+updateLightbox();
+}
+
+function updateLightbox(){
+document.getElementById("lbImg").src=galleryImages[galleryIndex];
+document.getElementById("lbCount").textContent=(galleryIndex+1)+" / "+galleryImages.length;
+const multi=galleryImages.length>1;
+document.querySelector(".lb-prev").style.display=multi?"":"none";
+document.querySelector(".lb-next").style.display=multi?"":"none";
+}
+
+document.getElementById("lightbox").addEventListener("click",e=>{
+if(e.target.id==="lightbox")closeLightbox();
+});
+document.addEventListener("keydown",e=>{
+if(!document.getElementById("lightbox").classList.contains("open"))return;
+if(e.key==="Escape")closeLightbox();
+if(e.key==="ArrowLeft")stepLightbox(-1);
+if(e.key==="ArrowRight")stepLightbox(1);
+});
+
+// ---------- RATING & ULASAN ----------
+function renderReviews(){
+const id=currentProduct.id;
+const reviews=getReviews(id);
+const {avg,count}=ratingSummary(id);
+
+const bars=[5,4,3,2,1].map(n=>{
+const c=reviews.filter(r=>r.rating===n).length;
+const pct=count?Math.round(c/count*100):0;
+return `<div class="review-bar"><span>${n} ★</span><div class="bar"><i style="width:${pct}%"></i></div><span>${c}</span></div>`;
+}).join("");
+
+const list=reviews.length?reviews.map(r=>`
+<div class="review-item">
+<div class="review-top">
+<span class="review-avatar">${escapeHTML(r.name.charAt(0).toUpperCase())}</span>
+<b>${escapeHTML(r.name)}</b>
+${starsHTML(r.rating)}
+<small>${escapeHTML(r.date)}</small>
+</div>
+<p>${escapeHTML(r.comment)}</p>
+</div>`).join(""):`<p>Belum ada ulasan. Jadilah yang pertama!</p>`;
+
+const section=document.getElementById("reviewSection");
+section.hidden=false;
+section.innerHTML=`
+<div class="review-summary">
+<h2>Rating Produk</h2>
+<div class="review-score">${count?avg.toFixed(1):"-"}</div>
+${starsHTML(avg)}
+<p>${count} ulasan</p>
+<div class="review-bars">${bars}</div>
+</div>
+<div>
+<form class="review-form" id="reviewForm">
+<h3>Tulis Ulasan</h3>
+<label>Rating</label>
+<div class="star-input" id="starInput">
+${[1,2,3,4,5].map(n=>`<button type="button" data-v="${n}" aria-label="${n} bintang">★</button>`).join("")}
+</div>
+<label for="reviewName">Nama</label>
+<input type="text" id="reviewName" required maxlength="30" placeholder="Nama kamu">
+<label for="reviewText">Komentar</label>
+<textarea id="reviewText" required maxlength="300" placeholder="Ceritakan pengalamanmu dengan produk ini"></textarea>
+<button type="submit" class="btn">KIRIM ULASAN</button>
+<p class="review-note" id="reviewNote"></p>
+</form>
+<h2>Ulasan Pembeli</h2>
+${list}
+</div>`;
+
+chosenRating=0;
+setupReviewForm();
+initReveal();
+}
+
+function setupReviewForm(){
+const stars=document.querySelectorAll("#starInput button");
+const paint=n=>stars.forEach(b=>b.classList.toggle("on",Number(b.dataset.v)<=n));
+
+stars.forEach(b=>{
+b.addEventListener("click",()=>{chosenRating=Number(b.dataset.v);paint(chosenRating);});
+b.addEventListener("mouseenter",()=>paint(Number(b.dataset.v)));
+b.addEventListener("mouseleave",()=>paint(chosenRating));
+});
+
+document.getElementById("reviewForm").addEventListener("submit",e=>{
+e.preventDefault();
+const note=document.getElementById("reviewNote");
+if(!chosenRating){note.style.color="#e0245e";note.textContent="Pilih rating bintang terlebih dahulu.";return;}
+
+saveReview(currentProduct.id,{
+name:document.getElementById("reviewName").value.trim(),
+rating:chosenRating,
+comment:document.getElementById("reviewText").value.trim(),
+date:new Date().toISOString().slice(0,10)
+});
+
+renderReviews();
+document.getElementById("reviewNote").textContent="Terima kasih, ulasanmu sudah ditambahkan!";
+});
+}
+
+function buyDetail(id){
+const size=document.getElementById("size").value;
+const qty=Math.max(1,Math.min(20,Number(document.getElementById("quantity").value)||1));
+addToCart(id,size,qty);
+document.getElementById("detailMessage").textContent="Berhasil ditambahkan ke keranjang!";
+}
+
+// ---------- DAFTAR + FILTER ----------
+function showProducts(){
+const container=document.getElementById("allProducts");
+const search=document.getElementById("searchInput");
+const filter=document.getElementById("categoryFilter");
+const count=document.getElementById("resultCount");
+
+const kategori=params.get("kategori");
+if(kategori)filter.value=kategori;
+
+function display(delay){
+const keyword=search.value.toLowerCase();
+const category=filter.value;
+
+const result=products.filter(p=>
+p.name.toLowerCase().includes(keyword)&&
+(category==="Semua"||p.category===category)
+);
+
+count.textContent=`Menampilkan ${result.length} produk`;
+renderProducts(container,result,{delay});
+}
+
+search.addEventListener("input",()=>display(0));
+filter.addEventListener("change",()=>display(350));
+display(700);
+}
+
+if(params.has("id"))showDetail(Number(params.get("id")));
+else showProducts();
+</script>
+
+</body>
+</html>
